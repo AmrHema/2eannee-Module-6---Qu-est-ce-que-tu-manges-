@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BRAVO! en français</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&family=Montserrat:wght@600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #ff9100;
+            --secondary-color: #1a73e8;
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-dark: #2d3436;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+            color: var(--text-dark);
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), #fb8c00);
+            color: white;
+            padding: 2.5rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header h1 {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.2rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        header p {
+            margin-top: 10px;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        .category-section {
+            margin-bottom: 40px;
+        }
+
+        .category-title {
+            background-color: var(--primary-color);
+            color: white;
+            display: inline-block;
+            padding: 8px 25px;
+            border-radius: 50px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: 0 2px 8px rgba(255,145,0,0.3);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 15px;
+        }
+
+        .word-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border: 1px solid #eee;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .word-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--secondary-color);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .word-card:active {
+            transform: scale(0.95);
+        }
+
+        .word-card::before {
+            content: "🔊";
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            font-size: 0.8rem;
+            opacity: 0.3;
+        }
+
+        .fr-word {
+            display: block;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            color: var(--secondary-color);
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            direction: ltr;
+        }
+
+        .ar-word {
+            display: block;
+            color: #636e72;
+            font-size: 0.95rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        /* تحسينات الموبايل */
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.7rem; }
+            .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .word-card { padding: 15px; }
+            .fr-word { font-size: 1rem; }
+            .ar-word { font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>BRAVO! en français</h1>
+        <p>2e année - Module 6 - Qu'est-ce que tu manges ?</p>
+    </header>
+
+    <div class="container" id="main-content">
+        </div>
+
+    <footer>
+        &copy; 2026 جميع الحقوق محفوظة - BRAVO! en français
+    </footer>
+
+    <script>
+        // مصفوفة البيانات المستخرجة من الصور المرفقة
+        const data = [
+            {
+                category: "Noms masculins (أسماء مذكرة - الأغذية)",
+                words: [
+                    {fr: "un repas", ar: "وجبة"}, {fr: "le petit-déjeuner", ar: "الإفطار"},
+                    {fr: "le déjeuner", ar: "الغداء"}, {fr: "le goûter", ar: "وجبة خفيفة (التصبيرة)"},
+                    {fr: "le dîner", ar: "العشاء"}, {fr: "un menu", ar: "قائمة طعام"},
+                    {fr: "un plat", ar: "طبق"}, {fr: "le dessert", ar: "التحلية"},
+                    {fr: "un fruit", ar: "فاكهة"}, {fr: "un légume", ar: "خضار"},
+                    {fr: "un magasin", ar: "محل"}, {fr: "un restaurant", ar: "مطعم"},
+                    {fr: "un marché", ar: "سوق"}, {fr: "un commerçant", ar: "تاجر"},
+                    {fr: "un vendeur", ar: "بائع"}, {fr: "un client", ar: "زبون"},
+                    {fr: "un prix", ar: "سعر"}, {fr: "un euro", ar: "اليورو"},
+                    {fr: "le sucre", ar: "السكر"}, {fr: "le sel", ar: "الملح"},
+                    {fr: "le beurre", ar: "الزبدة"}, {fr: "le ketchup", ar: "الكاتشب"},
+                    {fr: "des ingrédients", ar: "مكونات"}, {fr: "des aliments", ar: "أغذية"}
+                ]
+            },
+            {
+                category: "Noms féminins (أسماء مؤنثة)",
+                words: [
+                    {fr: "une cliente", ar: "زبونة"}, {fr: "une vendeuse", ar: "بائعة"},
+                    {fr: "une boisson", ar: "مشروب"}, {fr: "une liste", ar: "قائمة"},
+                    {fr: "une quantité", ar: "كمية"}, {fr: "une façon", ar: "طريقة"},
+                    {fr: "une fois", ar: "مرة"}, {fr: "une livre égyptienne", ar: "جنية مصري"},
+                    {fr: "une entrée", ar: "مقبلات"}, {fr: "l'huile", ar: "الزيت"},
+                    {fr: "la farine", ar: "الدقيق"}, {fr: "une carte de crédit", ar: "بطاقة بنكية"},
+                    {fr: "la scène", ar: "المشهد"}, {fr: "des courses", ar: "مشتريات"}
+                ]
+            },
+            {
+                category: "Les sports (الألعاب الرياضية)",
+                words: [
+                    {fr: "le football", ar: "كرة القدم"}, {fr: "le basket", ar: "كرة السلة"},
+                    {fr: "le tennis", ar: "التنس"}, {fr: "le judo", ar: "الجودو"},
+                    {fr: "le handball", ar: "كرة اليد"}, {fr: "le volley-ball", ar: "الكرة الطائرة"},
+                    {fr: "le cyclisme", ar: "ركوب الدراجات"}, {fr: "la natation", ar: "السباحة"},
+                    {fr: "la gymnastique", ar: "التربية البدنية"}, {fr: "la boxe", ar: "الملاكمة"},
+                    {fr: "la danse", ar: "الرقص"}
+                ]
+            },
+            {
+                category: "Verbes (أفعال الشراء والأكل)",
+                words: [
+                    {fr: "manger", ar: "يأكل"}, {fr: "boire", ar: "يشرب"},
+                    {fr: "prendre", ar: "يتناول/يأخذ"}, {fr: "acheter", ar: "يشتري"},
+                    {fr: "vendre", ar: "يبيع"}, {fr: "payer", ar: "يدفع"},
+                    {fr: "préparer", ar: "يجهز / يعد"}, {fr: "donner", ar: "يعطي"},
+                    {fr: "mettre", ar: "يضع"}, {fr: "commander", ar: "يطلب/يوصي"},
+                    {fr: "raconter", ar: "يحكي"}, {fr: "aider", ar: "يساعد"},
+                    {fr: "bouger", ar: "يتحرك"}, {fr: "envoyer", ar: "يرسل"},
+                    {fr: "coûter", ar: "يتكلف"}, {fr: "préciser", ar: "يحدد"},
+                    {fr: "se passer", ar: "يحدث"}, {fr: "comparer", ar: "يقارن"}
+                ]
+            },
+            {
+                category: "Adj., adv., et expressions (تعبيرات وصفات)",
+                words: [
+                    {fr: "intelligent", ar: "ذكي"}, {fr: "principal", ar: "أساسي/رئيسي"},
+                    {fr: "traditionnel", ar: "تقليدي"}, {fr: "frais", ar: "طازج"},
+                    {fr: "délicieux", ar: "لذيذ"}, {fr: "autre chose", ar: "شيء آخر"},
+                    {fr: "souvent", ar: "غالباً"}, {fr: "toujours", ar: "دائماً"},
+                    {fr: "parfois", ar: "أحياناً"}, {fr: "bon appétit !", ar: "شهية طيبة"},
+                    {fr: "bon marché", ar: "رخيص الثمن"}, {fr: "coûter cher", ar: "يكلف غالياً"},
+                    {fr: "par Internet", ar: "من خلال النت"}, {fr: "par téléphone", ar: "بالتليفون"},
+                    {fr: "faire les courses", ar: "يتسوق"}, {fr: "payer en espèces", ar: "الدفع نقداً"},
+                    {fr: "payer par carte de crédit", ar: "الدفع بالفيزا"}, {fr: "rendre visite à", ar: "يقوم بزيارة لـ"}
+                ]
+            }
+        ];
+
+        const mainContent = document.getElementById('main-content');
+
+        // وظيفة النطق الصوتي
+        function speakFr(text) {
+            // إلغاء أي نطق جاري لتجنب التداخل
+            window.speechSynthesis.cancel();
+            
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'fr-FR'; // تحديد اللغة الفرنسية
+            utterance.rate = 0.9;      // سرعة النطق
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // بناء واجهة المستخدم
+        data.forEach(section => {
+            const sectionDiv = document.createElement('div');
+            sectionDiv.className = 'category-section';
+
+            const title = document.createElement('div');
+            title.className = 'category-title';
+            title.innerText = section.category;
+            sectionDiv.appendChild(title);
+
+            const grid = document.createElement('div');
+            grid.className = 'grid';
+
+            section.words.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'word-card';
+                card.onclick = () => speakFr(item.fr);
+
+                card.innerHTML = `
+                    <span class="fr-word">${item.fr}</span>
+                    <span class="ar-word">${item.ar}</span>
+                `;
+                grid.appendChild(card);
+            });
+
+            sectionDiv.appendChild(grid);
+            mainContent.appendChild(sectionDiv);
+        });
+    </script>
+</body>
+</html>
